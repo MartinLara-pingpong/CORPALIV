@@ -37,7 +37,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f82ed09e-61be-4296-93ef-fb1537db9047" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/MisColaboracionesScreen.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/LoginRequest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/RegistroRequest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioResponse.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/data/network/ApiClient.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/data/network/UsuarioApi.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/data/network/UsuarioService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/config/PasswordConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/controller/UsuarioController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/LoginRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/RegistroRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/Usuario.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/UsuarioResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/repository/UsuarioRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/service/UsuarioService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/checksums/md5-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/checksums/sha1-checksums.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/fileHashes.bin" afterDir="false" />
@@ -45,24 +61,20 @@
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/SolicitudRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/SolicitudRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/SolicitudDataStore.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/SolicitudDataStore.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/SolicitudColaboracion.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/SolicitudColaboracion.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/navigation/AppNavigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/navigation/AppNavigation.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ColaboracionScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ColaboracionScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/HomeScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/HomeScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/InfoScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/InfoScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ResumenScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ResumenScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/SolicitudViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/SolicitudViewModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/validation/SolicitudValidator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/validation/SolicitudValidator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/UsuarioRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/UsuarioRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/UsuarioDataStore.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/UsuarioDataStore.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/UsuarioViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/UsuarioViewModel.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\lucab\.android\avd\Pixel_7_Pro.avd]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\lucab\.android\avd\Pixel_4.avd]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -88,6 +100,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Class" />
         <option value="Kotlin Class" />
       </list>
     </option>
@@ -103,67 +116,74 @@
   &quot;jsModulesKotlinGradlePluginVersion&quot;: {},
   &quot;wasmModulesKotlinGradlePluginVersion&quot;: {}
 }</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0003599290108849" />
-      <entry key="MS500" value="1.2100623826126005" />
-      <entry key="S2" value="2.1825597298626596" />
-      <entry key="S5" value="3.6716064406827447" />
-      <entry key="S10" value="4.887426428726334" />
-      <entry key="S30" value="6.158159786522089" />
-      <entry key="S60" value="6.558718003575626" />
-      <entry key="M2" value="6.774282136757626" />
-      <entry key="M5" value="7.6053823811715695" />
-      <entry key="M10" value="17.777356324321357" />
-      <entry key="M15" value="34.59906830448459" />
-      <entry key="M30" value="78.4039110532544" />
-      <entry key="H1" value="122.37015603757449" />
-      <entry key="H2" value="153.82276366144998" />
-      <entry key="H4" value="172.6814019342637" />
-      <entry key="D1" value="190.26275409683444" />
-      <entry key="W1" value="193.4614133720563" />
+      <entry key="MS100" value="1.000000009381971" />
+      <entry key="MS500" value="1.0332294756848346" />
+      <entry key="S2" value="2.0275023642024834" />
+      <entry key="S5" value="3.925516483446902" />
+      <entry key="S10" value="5.644082459592431" />
+      <entry key="S30" value="7.609259147656362" />
+      <entry key="S60" value="8.26251068585195" />
+      <entry key="M2" value="8.620272160297516" />
+      <entry key="M5" value="9.536555504797972" />
+      <entry key="M10" value="19.70086774789987" />
+      <entry key="M15" value="36.50169858305205" />
+      <entry key="M30" value="80.29481167509915" />
+      <entry key="H1" value="124.28527533349622" />
+      <entry key="H2" value="155.76947173308383" />
+      <entry key="H4" value="174.65150234283794" />
+      <entry key="D1" value="192.2572652507201" />
+      <entry key="W1" value="195.46061611027693" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="7.670053389412211E-133" />
-      <entry key="S10" value="8.757885047670033E-67" />
-      <entry key="S30" value="9.613567461612652E-23" />
-      <entry key="S60" value="1.052259795314184E-11" />
-      <entry key="M2" value="4.206018801340282E-6" />
-      <entry key="M5" value="0.012273121443022122" />
-      <entry key="M10" value="0.18799627684938203" />
-      <entry key="M15" value="0.471117386755277" />
-      <entry key="M30" value="1.1860871487058233" />
-      <entry key="H1" value="1.8852403697554247" />
-      <entry key="H2" value="2.377831007870308" />
-      <entry key="H4" value="2.6707631602111186" />
-      <entry key="D1" value="2.942420624574637" />
-      <entry key="W1" value="2.991705530279899" />
+      <entry key="S5" value="4.668103731522614E-133" />
+      <entry key="S10" value="6.83235299342708E-67" />
+      <entry key="S30" value="8.849965888714768E-23" />
+      <entry key="S60" value="1.0096049854816573E-11" />
+      <entry key="M2" value="4.1198885171637695E-6" />
+      <entry key="M5" value="0.012171966080739829" />
+      <entry key="M10" value="0.18721993897184236" />
+      <entry key="M15" value="0.4698194941636918" />
+      <entry key="M30" value="1.1844522319403843" />
+      <entry key="H1" value="1.8839406027178107" />
+      <entry key="H2" value="2.377011176271763" />
+      <entry key="H4" value="2.6703027059594358" />
+      <entry key="D1" value="2.942336070251753" />
+      <entry key="W1" value="2.9916932486158707" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.711010387155028E-4" />
-      <entry key="MS500" value="0.4084775694757306" />
-      <entry key="S2" value="1.7803306313583265" />
-      <entry key="S5" value="3.389875563269215" />
-      <entry key="S10" value="4.6943936231059356" />
-      <entry key="S30" value="6.075296964135998" />
-      <entry key="S60" value="6.514346462717748" />
-      <entry key="M2" value="6.751308880384019" />
-      <entry key="M5" value="7.608215551866247" />
-      <entry key="M10" value="17.960140495308494" />
-      <entry key="M15" value="35.066143114252725" />
-      <entry key="M30" value="79.58718839114862" />
-      <entry key="H1" value="124.253575797034" />
-      <entry key="H2" value="156.19953159955415" />
-      <entry key="H4" value="175.3515871108612" />
-      <entry key="D1" value="193.205071109282" />
-      <entry key="W1" value="196.45310391045942" />
+      <entry key="MS100" value="0.5946035575178572" />
+      <entry key="MS500" value="0.9110718094000739" />
+      <entry key="S2" value="1.7777786953552572" />
+      <entry key="S5" value="3.661397445873698" />
+      <entry key="S10" value="5.4372238809164255" />
+      <entry key="S30" value="7.511577769414646" />
+      <entry key="S60" value="8.20887595097107" />
+      <entry key="M2" value="8.5921455022839" />
+      <entry key="M5" value="9.537093160351848" />
+      <entry key="M10" value="19.8817572240679" />
+      <entry key="M15" value="36.96672587070953" />
+      <entry key="M30" value="81.47607716245894" />
+      <entry key="H1" value="126.16720607170964" />
+      <entry key="H2" value="158.14532492489718" />
+      <entry key="H4" value="177.3211795175928" />
+      <entry key="D1" value="195.19948976969494" />
+      <entry key="W1" value="198.4522932324654" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -177,41 +197,86 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Android App.app.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.XML&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Android App.KOTLIN.CORPALIV.app.executor": "Run",
+    "Android App.app.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.UsuarioServiceApplication.executor": "Run",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.sourceCode.XML",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\lucab\Documents\KOTLIN\CORPALIV\app\src\main\res\drawable" />
       <recent name="C:\Users\lucab\Documents\KOTLIN\CORPALIV\app\src\main\res" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Android App.KOTLIN.CORPALIV.app">
+    <configuration name="KOTLIN.CORPALIV.app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
+      <module name="KOTLIN.CORPALIV.app" />
+      <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
+      <option name="DEPLOY" value="true" />
+      <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+      <option name="DEPLOY_AS_INSTANT" value="false" />
+      <option name="ARTIFACT_NAME" value="" />
+      <option name="PM_INSTALL_OPTIONS" value="" />
+      <option name="ALL_USERS" value="false" />
+      <option name="ALWAYS_INSTALL_WITH_PM" value="false" />
+      <option name="ALLOW_ASSUME_VERIFIED" value="false" />
+      <option name="CLEAR_APP_STORAGE" value="false" />
+      <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
+      <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+      <option name="MODE" value="default_activity" />
+      <option name="RESTORE_ENABLED" value="false" />
+      <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+      <option name="DEBUGGER_TYPE" value="Java" />
+      <Java>
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+        <option name="DEBUG_SANDBOX_SDK" value="false" />
+      </Java>
+      <Profilers>
+        <option name="ADVANCED_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_CONFIGURATION_NAME" value="Java/Kotlin Method Sample (legacy)" />
+        <option name="STARTUP_NATIVE_MEMORY_PROFILING_ENABLED" value="false" />
+        <option name="NATIVE_MEMORY_SAMPLE_RATE_BYTES" value="2048" />
+      </Profilers>
+      <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
+      <option name="SKIP_ACTIVITY_VALIDATION" value="false" />
+      <method v="2">
+        <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="CORPALIV.app" />
       <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
@@ -255,6 +320,36 @@
         <option name="Android.Gradle.BeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="KOTLIN.CORPALIV" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="KOTLIN.CORPALIV" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="UsuarioServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
+      <module name="usuario-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.corpaliv.usuarioservice.UsuarioServiceApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.corpaliv.usuarioservice.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Spring Boot.UsuarioServiceApplication" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>

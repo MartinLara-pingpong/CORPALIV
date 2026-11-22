@@ -26,6 +26,7 @@ data class UsuarioGuardado(
 class UsuarioDataStore(
     private val context: Context
 ) {
+
     private object Keys {
         val NOMBRE = stringPreferencesKey("nombre")
         val CORREO = stringPreferencesKey("correo")
@@ -43,8 +44,6 @@ class UsuarioDataStore(
             )
         }
 
-
-
     suspend fun registrarCuenta(
         nombre: String,
         correo: String,
@@ -54,7 +53,8 @@ class UsuarioDataStore(
         val correoNormalizado = correo.trim().lowercase()
         val preferenciasActuales = context.usuarioDataStore.data.first()
 
-        if (preferenciasActuales[Keys.CORREO] == correoNormalizado &&
+        if (
+            preferenciasActuales[Keys.CORREO] == correoNormalizado &&
             preferenciasActuales[Keys.HASH] != null
         ) {
             return false
@@ -69,8 +69,14 @@ class UsuarioDataStore(
             preferencias[Keys.NOMBRE] = nombre.trim()
             preferencias[Keys.CORREO] = correoNormalizado
             preferencias[Keys.DIRECCION] = direccion.trim()
-            preferencias[Keys.SAL] = Base64.encodeToString(sal, Base64.NO_WRAP)
-            preferencias[Keys.HASH] = Base64.encodeToString(hash, Base64.NO_WRAP)
+            preferencias[Keys.SAL] = Base64.encodeToString(
+                sal,
+                Base64.NO_WRAP
+            )
+            preferencias[Keys.HASH] = Base64.encodeToString(
+                hash,
+                Base64.NO_WRAP
+            )
         }
 
         return true

@@ -1,34 +1,50 @@
 
 package com.example.corpaliv.data
 
-import kotlinx.coroutines.flow.Flow
+import com.example.corpaliv.data.network.UsuarioService
+import com.example.corpaliv.model.LoginRequest
+import com.example.corpaliv.model.RegistroRequest
+import com.example.corpaliv.model.UsuarioResponse
 
-class UsuarioRepository(
-    private val usuarioDataStore: UsuarioDataStore
-) {
-    val usuario = usuarioDataStore.usuario
+class UsuarioRepository {
 
     suspend fun registrarCuenta(
         nombre: String,
         correo: String,
         direccion: String,
         clave: String
-    ): Boolean {
-        return usuarioDataStore.registrarCuenta(
-            nombre = nombre,
-            correo = correo,
-            direccion = direccion,
-            clave = clave
-        )
+    ): UsuarioResponse? {
+        return try {
+            val solicitud = RegistroRequest(
+                nombre = nombre,
+                correo = correo,
+                direccion = direccion,
+                clave = clave
+            )
+
+            val respuesta = UsuarioService.api.registrarUsuario(solicitud)
+
+            if (respuesta.isSuccessful) respuesta.body() else null
+        } catch (e: Exception) {
+            null
+        }
     }
 
     suspend fun validarCredenciales(
         correo: String,
         clave: String
-    ): Boolean {
-        return usuarioDataStore.validarCredenciales(
-            correo = correo,
-            clave = clave
-        )
+    ): UsuarioResponse? {
+        return try {
+            val solicitud = LoginRequest(
+                correo = correo,
+                clave = clave
+            )
+
+            val respuesta = UsuarioService.api.iniciarSesion(solicitud)
+
+            if (respuesta.isSuccessful) respuesta.body() else null
+        } catch (e: Exception) {
+            null
+        }
     }
 }
