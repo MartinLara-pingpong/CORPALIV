@@ -1,42 +1,71 @@
 
 package com.example.corpaliv.data
 
+import com.example.corpaliv.data.network.SolicitudService
 import com.example.corpaliv.model.SolicitudColaboracion
 
-class SolicitudRepository(
-    private val solicitudDataStore: SolicitudDataStore
-) {
-    suspend fun guardarSolicitud(solicitud: SolicitudColaboracion) {
-        solicitudDataStore.guardarSolicitud(solicitud)
+class SolicitudRepository {
+
+    private val api = SolicitudService.api
+
+    suspend fun guardarSolicitud(
+        solicitud: SolicitudColaboracion
+    ) {
+        val respuesta = api.guardarSolicitud(solicitud)
+
+        if (!respuesta.isSuccessful) {
+            throw Exception("Error al guardar: ${respuesta.code()}")
+        }
     }
 
     suspend fun obtenerSolicitudes(): List<SolicitudColaboracion> {
-        return solicitudDataStore.obtenerSolicitudes()
+        val respuesta = api.listarSolicitudes()
+
+        if (!respuesta.isSuccessful) {
+            throw Exception("Error al listar: ${respuesta.code()}")
+        }
+
+        return respuesta.body() ?: emptyList()
     }
 
     suspend fun obtenerSolicitudesPorCorreo(
         correo: String
     ): List<SolicitudColaboracion> {
-        return solicitudDataStore.obtenerSolicitudesPorCorreo(correo)
+        val respuesta = api.listarPorPropietario(correo)
+
+        if (!respuesta.isSuccessful) {
+            throw Exception("Error al buscar solicitudes: ${respuesta.code()}")
+        }
+
+        return respuesta.body() ?: emptyList()
     }
 
     suspend fun eliminarSolicitud(id: String): Boolean {
-        return solicitudDataStore.eliminarSolicitud(id)
+        val respuesta = api.eliminarSolicitud(id)
+        return respuesta.isSuccessful
     }
 
     suspend fun eliminarSolicitudPropia(
         id: String,
         correoPropietario: String
     ): Boolean {
-        return solicitudDataStore.eliminarSolicitudPropia(
-            id,
-            correoPropietario
-        )
+        val propias = obtenerSolicitudesPorCorreo(correoPropietario)
+
+        if (propias.none { it.id == id }) {
+            return false
+        }
+
+        return eliminarSolicitud(id)
     }
 
     suspend fun actualizarSolicitud(
         solicitud: SolicitudColaboracion
     ): Boolean {
-        return solicitudDataStore.actualizarSolicitud(solicitud)
+        val respuesta = api.actualizarSolicitud(
+            id = solicitud.id,
+            solicitud = solicitud
+        )
+
+        return respuesta.isSuccessful
     }
 }

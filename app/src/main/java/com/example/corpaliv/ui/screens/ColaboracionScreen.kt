@@ -1,13 +1,12 @@
-package com.example.corpaliv.ui.screens
 
+package com.example.corpaliv.ui.screens
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import com.example.corpaliv.ui.components.FechaPickerDialog
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -69,9 +68,9 @@ import com.example.corpaliv.model.SolicitudColaboracion
 import com.example.corpaliv.ui.viewmodel.SolicitudViewModel
 import com.example.corpaliv.ui.viewmodel.UsuarioViewModel
 import java.util.UUID
-import com.example.corpaliv.ui.components.FechaPickerDialog
 import com.example.corpaliv.ui.components.IconoError
 import com.example.corpaliv.ui.components.rememberAbrirCamara
+
 private val ColAzul = Color(0xFF102C50)
 private val ColAzulMedio = Color(0xFF245B91)
 private val ColVerde = Color(0xFF35A879)
@@ -87,7 +86,10 @@ fun ColaboracionScreen(
 ) {
     val uiState by solicitudViewModel.uiState.collectAsState()
     val formulario by solicitudViewModel.formularioState.collectAsState()
-    val usuarioState by usuarioViewModel.uiState.collectAsState()
+
+    // CAMBIO: obtenemos el usuario que ha iniciado sesión.
+    val usuarioActual by usuarioViewModel.usuarioActual.collectAsState()
+
     var mostrarDatePicker by remember { mutableStateOf(false) }
 
     var donacionSeleccionada by remember {
@@ -494,9 +496,10 @@ fun ColaboracionScreen(
                         shape = RoundedCornerShape(14.dp),
                         singleLine = true
                     )
+
                     OutlinedTextField(
                         value = formulario.fecha,
-                        onValueChange = {},               // no se escribe a mano
+                        onValueChange = {},
                         readOnly = true,
                         label = { Text("Fecha de disponibilidad") },
                         leadingIcon = { Text("📅") },
@@ -526,9 +529,7 @@ fun ColaboracionScreen(
                         value = formulario.motivo,
                         onValueChange = solicitudViewModel::actualizarMotivo,
                         label = { Text("¿Porque decidiste colaborar?") },
-                        placeholder = {
-                            Text("")
-                        },
+                        placeholder = { Text("") },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(120.dp),
@@ -669,9 +670,7 @@ fun ColaboracionScreen(
                                         it.isDigit() || it == '+' || it == ' '
                                     }
                                 ) {
-                                    solicitudViewModel.actualizarTelefono(
-                                        nuevoTelefono
-                                    )
+                                    solicitudViewModel.actualizarTelefono(nuevoTelefono)
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
@@ -750,7 +749,10 @@ fun ColaboracionScreen(
                 onClick = {
                     if (uiState.enviando) return@Button
 
-                    if (usuarioState.correo.isBlank()) {
+                    // CAMBIO: utilizamos el usuario autenticado.
+                    val correoUsuario = usuarioActual?.correo.orEmpty()
+
+                    if (correoUsuario.isBlank()) {
                         solicitudViewModel.actualizarErrorFotografia(
                             "No se identifica una cuenta. Inicia sesión antes de enviar la solicitud."
                         )
@@ -801,9 +803,7 @@ fun ColaboracionScreen(
                             } else {
                                 ""
                             },
-                            propietarioCorreo = usuarioState.correo
-                                .trim()
-                                .lowercase()
+                            propietarioCorreo = correoUsuario.trim().lowercase()
                         )
                     )
                 },
@@ -954,5 +954,4 @@ private fun PreferenciaColaboracion(
             )
         }
     }
-
 }

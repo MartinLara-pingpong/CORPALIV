@@ -119,9 +119,9 @@ fun AppNavigation(navController: NavHostController) {
 // Historial de colaboraciones del usuario
         composable("mis_colaboraciones") {
             MisColaboracionesScreen(
-                onVolverClick = {
-                    navController.popBackStack()
-                }
+                onVolverClick = { navController.popBackStack() },
+                solicitudViewModel = solicitudViewModel,
+                usuarioViewModel = usuarioViewModel
             )
         }
 

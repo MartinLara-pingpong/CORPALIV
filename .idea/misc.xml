@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="CidrRootsConfiguration">
+    <excludeRoots>
+      <file path="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice" />
+    </excludeRoots>
+  </component>
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="KubernetesApiProvider">{}</component>
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/microservicios/usuario-service/pom.xml" />
+        <option value="$PROJECT_DIR$/microservicios/colaboracion-service/pom.xml" />
       </list>
     </option>
   </component>

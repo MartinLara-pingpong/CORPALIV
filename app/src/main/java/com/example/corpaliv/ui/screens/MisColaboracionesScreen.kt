@@ -1,3 +1,4 @@
+
 package com.example.corpaliv.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.corpaliv.model.SolicitudColaboracion
 import com.example.corpaliv.validation.SolicitudValidator
 import com.example.corpaliv.ui.viewmodel.SolicitudViewModel
@@ -40,20 +40,27 @@ import com.example.corpaliv.ui.viewmodel.UsuarioViewModel
 @Composable
 fun MisColaboracionesScreen(
     onVolverClick: () -> Unit,
-    solicitudViewModel: SolicitudViewModel = viewModel(),
-    usuarioViewModel: UsuarioViewModel = viewModel()
+    solicitudViewModel: SolicitudViewModel,
+    usuarioViewModel: UsuarioViewModel
 ) {
     val estado by solicitudViewModel.uiState.collectAsState()
-    val usuario by usuarioViewModel.uiState.collectAsState()
+    val usuarioState by usuarioViewModel.uiState.collectAsState()
+    val usuarioActual by usuarioViewModel.usuarioActual.collectAsState()
+
     var solicitudEliminar by remember {
         mutableStateOf<SolicitudColaboracion?>(null)
     }
     var solicitudEditando by remember {
         mutableStateOf<SolicitudColaboracion?>(null)
     }
-    var motivoEditado by remember { mutableStateOf("") }
+    var motivoEditado by remember {
+        mutableStateOf("")
+    }
 
-    val correoUsuario = usuario.correo.trim().lowercase()
+    // Utiliza el usuario autenticado; si no existe, usa los datos del registro.
+    val correoUsuario = (
+            usuarioActual?.correo ?: usuarioState.correo
+            ).trim().lowercase()
 
     LaunchedEffect(correoUsuario) {
         if (correoUsuario.isNotBlank()) {
@@ -114,16 +121,18 @@ fun MisColaboracionesScreen(
 
                 Button(
                     onClick = {
-                        solicitudViewModel.cargarSolicitudesPropias(
-                            correoUsuario
-                        )
+                        solicitudViewModel.cargarSolicitudesPropias(correoUsuario)
                     }
                 ) {
                     Text("Reintentar")
                 }
             }
 
-            estado.solicitudes.isEmpty() -> {
+            estado.solicitudes
+                .filter {
+                    it.propietarioCorreo.trim().lowercase() == correoUsuario
+                }
+                .isEmpty() -> {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
@@ -157,8 +166,12 @@ fun MisColaboracionesScreen(
             }
 
             else -> {
+                val solicitudesPropias = estado.solicitudes.filter {
+                    it.propietarioCorreo.trim().lowercase() == correoUsuario
+                }
+
                 Text(
-                    text = "Tus solicitudes: ${estado.solicitudes.size}",
+                    text = "Tus solicitudes: ${solicitudesPropias.size}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -170,10 +183,7 @@ fun MisColaboracionesScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(
-                        items = estado.solicitudes.filter {
-                            it.propietarioCorreo.trim().lowercase() ==
-                                    correoUsuario
-                        },
+                        items = solicitudesPropias,
                         key = { it.id }
                     ) { solicitud ->
                         Card(

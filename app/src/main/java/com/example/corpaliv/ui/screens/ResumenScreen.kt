@@ -4,8 +4,6 @@ package com.example.corpaliv.ui.screens
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,9 +40,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import com.example.corpaliv.ui.components.FechaPickerDialog
-import com.example.corpaliv.ui.components.IconoError
 import com.example.corpaliv.ui.components.rememberAbrirCamara
+
 private const val ARCHIVO_FOTO_PERFIL = "foto_perfil.jpg"
 
 @Composable
@@ -55,6 +52,14 @@ fun ResumenScreen(
     onMisColaboracionesClick: () -> Unit
 ) {
     val uiState by usuarioViewModel.uiState.collectAsState()
+    val usuarioActual by usuarioViewModel.usuarioActual.collectAsState()
+
+    // Prioriza los datos de la sesión iniciada.
+    // Si todavía no hay usuarioActual, utiliza los datos del registro.
+    val nombreUsuario = usuarioActual?.nombre ?: uiState.nombre
+    val correoUsuario = usuarioActual?.correo ?: uiState.correo
+    val direccionUsuario = usuarioActual?.direccion ?: uiState.direccion
+
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -79,7 +84,9 @@ fun ResumenScreen(
         onFoto = { bitmap ->
             if (bitmap != null) {
                 scope.launch {
-                    val guardada = withContext(Dispatchers.IO) { guardarFoto(context, bitmap) }
+                    val guardada = withContext(Dispatchers.IO) {
+                        guardarFoto(context, bitmap)
+                    }
                     if (guardada) {
                         fotoPerfil = bitmap
                         mensajeFoto = "Foto de perfil guardada correctamente."
@@ -123,9 +130,7 @@ fun ResumenScreen(
         }
 
         Button(
-            onClick = {
-                abrirCamara()
-            },
+            onClick = { abrirCamara() },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
@@ -170,13 +175,11 @@ fun ResumenScreen(
             style = MaterialTheme.typography.titleMedium
         )
 
-        Text("Nombre: ${uiState.nombre}")
-        Text("Correo: ${uiState.correo}")
-        Text("Dirección: ${uiState.direccion}")
+        Text("Nombre: $nombreUsuario")
+        Text("Correo: $correoUsuario")
+        Text("Dirección: $direccionUsuario")
 
         Spacer(modifier = Modifier.height(8.dp))
-
-        // NUEVO ACCESO AL HISTORIAL DE COLABORACIONES
 
         Button(
             onClick = onMisColaboracionesClick,
