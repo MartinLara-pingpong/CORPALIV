@@ -9,9 +9,8 @@ import com.example.corpaliv.Repository.FraseRepository
 import com.example.corpaliv.model.FraseResponse
 import kotlinx.coroutines.launch
 
-class FraseViewModel : ViewModel() {
+class FraseViewModel(private val repository: FraseRepository = FraseRepository()) : ViewModel() {
 
-    private val repository = FraseRepository()
 
     var frase by mutableStateOf<FraseResponse?>(null)
         private set
