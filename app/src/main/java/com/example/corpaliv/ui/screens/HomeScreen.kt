@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -47,9 +48,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.delay
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.corpaliv.ui.viewmodel.FraseViewModel
 import com.example.corpaliv.ui.viewmodel.UsuarioViewModel
+import kotlinx.coroutines.delay
+
 private val HomeAzul = Color(0xFF102C50)
 private val HomeAzulMedio = Color(0xFF245B91)
 private val HomeVerde = Color(0xFF35A879)
@@ -75,6 +78,12 @@ fun HomeScreen(
     val context = LocalContext.current
     val usuarioActual by usuarioViewModel.usuarioActual.collectAsState()
     val sesionIniciada = usuarioActual != null
+
+    val fraseViewModel: FraseViewModel = viewModel()
+    val frase = fraseViewModel.frase
+    val cargandoFrase = fraseViewModel.cargando
+    val errorFrase = fraseViewModel.error
+
     var mostrarContenido by remember { mutableStateOf(false) }
     var busqueda by remember { mutableStateOf("") }
     var mostrarAccesibilidad by remember { mutableStateOf(false) }
@@ -83,6 +92,7 @@ fun HomeScreen(
     LaunchedEffect(Unit) {
         delay(100)
         mostrarContenido = true
+        fraseViewModel.cargarFrase()
     }
 
     val secciones = listOf(
@@ -129,6 +139,7 @@ fun HomeScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
+
         // Encabezado
         AnimatedVisibility(
             visible = mostrarContenido,
@@ -199,7 +210,7 @@ fun HomeScreen(
                             fontSize = 12.sp * escalaTexto
                         )
                     }
-                    }
+                }
             }
         }
 
@@ -284,6 +295,74 @@ fun HomeScreen(
             }
         }
 
+        // NUEVA INTEGRACIÓN: API EXTERNA
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            ),
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = 2.dp
+            )
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "💚 Inspiración para hoy",
+                    color = HomeAzul,
+                    fontSize = 17.sp * escalaTexto,
+                    fontWeight = FontWeight.Bold
+                )
+
+                when {
+                    cargandoFrase -> {
+                        Text(
+                            text = "Cargando frase...",
+                            color = HomeTextoSecundario,
+                            fontSize = 14.sp * escalaTexto
+                        )
+                    }
+
+                    frase != null -> {
+                        Text(
+                            text = "“${frase.quote}”",
+                            color = HomeAzul,
+                            fontSize = 15.sp * escalaTexto,
+                            lineHeight = 22.sp * escalaTexto
+                        )
+
+                        Text(
+                            text = "— ${frase.author}",
+                            color = HomeTextoSecundario,
+                            fontSize = 12.sp * escalaTexto
+                        )
+                    }
+
+                    else -> {
+                        Text(
+                            text = errorFrase ?: "No se pudo cargar la frase.",
+                            color = HomeTextoSecundario,
+                            fontSize = 13.sp * escalaTexto
+                        )
+                    }
+                }
+
+                OutlinedButton(
+                    onClick = { fraseViewModel.cargarFrase() },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    enabled = !cargandoFrase
+                ) {
+                    Text("Otra frase")
+                }
+            }
+        }
+
         // Buscador de secciones
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -357,12 +436,14 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text("🔎", fontSize = 30.sp)
+
                     Text(
                         text = "No encontramos esa sección",
                         color = HomeAzul,
                         fontSize = 17.sp * escalaTexto,
                         fontWeight = FontWeight.Bold
                     )
+
                     Text(
                         text = "Prueba con otra palabra.",
                         color = HomeTextoSecundario,
