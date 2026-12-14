@@ -161,3 +161,12 @@ La defensa individual de 15 minutos y ejemplos de autorización están en `docs/
 `.gitignore` excluye `.env`, `local.properties`, cachés/build, JKS, keystores y propiedades locales de firma. `.env.example` contiene nombres de variables sin secretos.
 
 Consulta `docs/ARCHIVOS_NUEVOS.md` para saber qué hacen el Gradle Wrapper, los archivos Kotlin/Java de esta fase, las pruebas y cuáles son necesarios para el APK o para desarrollo.
+
+DB_USERNAME=root
+DB_PASSWORD=5044tata
+DB_URL_USUARIOS=jdbc:mysql://localhost:3306/corpaliv_usuarios?serverTimezone=UTC&createDatabaseIfNotExist=true
+DB_URL_COLABORACIONES=jdbc:mysql://localhost:3306/corpaliv_colaboraciones?serverTimezone=UTC&createDatabaseIfNotExist=true
+JWT_SECRET=cShBBHFrxpzOiC6t7srI/kIeuQfEQMsEseGxbYR0gQM=
+CORPALIV_SEED_ENABLED=true
+CORPALIV_ADMIN_EMAIL=lu.buitano@duocuc.cl
+CORPALIV_ADMIN_PASSWORD=5044tata

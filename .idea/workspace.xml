@@ -37,37 +37,158 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f82ed09e-61be-4296-93ef-fb1537db9047" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/data/network/ColaboracionApiClient.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/data/network/SolicitudApi.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/data/network/SolicitudService.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/controller/SolicitudController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/model/SolicitudColaboracion.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/repository/SolicitudRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/service/SolicitudService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/BaseApiRepository.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/PerfilFotoStorage.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/network/SolicitudApi.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/network/UsuarioApi.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/network/UsuarioService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/ContenidoInformativo.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/ParticipanteCorpaliv.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioDtos.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/components/GaleriaPermiso.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/components/UbicacionPermiso.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/AceptarInvitacionScreen.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/AdminUsuariosScreen.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/RecuperacionScreen.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/validation/UsuarioValidator.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/validation/ValidadorCampo.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/data/PerfilFotoStorageTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/data/SolicitudDataStoreTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/data/UsuarioDataStoreTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/model/DomainModelTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/repository/SolicitudRepositoryTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/repository/UsuarioRepositoryTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/ui/viewmodel/SolicitudViewModelTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/ui/viewmodel/UsuarioViewModelTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/validation/UsuarioValidatorTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/validation/ValidadorCampoTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/exception/AccesoDenegadoException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/exception/CorpalivException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/exception/CredencialesInvalidasException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/exception/DatosInvalidosException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/exception/RecursoNoEncontradoException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/model/ActualizarEstadoRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/model/EntidadAuditable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/model/EstadoSolicitud.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/model/TipoColaboracion.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/security/AuthUsuario.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/security/JwtAuthInterceptor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/security/JwtService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/security/WebMvcConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/test/java/com/corpaliv/colaboracionservice/controller/SolicitudControllerTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/test/java/com/corpaliv/colaboracionservice/service/SolicitudServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/test/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/config/EmpresaCorpalivSeeder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/config/MigracionRolesLegados.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/config/SeedConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/controller/EmpresaController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/controller/InvitacionController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/exception/AccesoDenegadoException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/exception/ConflictoException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/exception/CorpalivException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/exception/CredencialesInvalidasException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/exception/DatosInvalidosException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/exception/RecursoNoEncontradoException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/AceptarInvitacionRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/ActualizarPerfilRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/CambiarRolRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/ConfirmarRecuperacionRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/Empresa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/EmpresaRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/EmpresaResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/EntidadAuditable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/InvitacionCuenta.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/InvitacionResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/InvitarCuentaRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/MensajeResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/RolUsuario.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/SolicitudRecuperacionRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/TokenRecuperacion.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/repository/EmpresaRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/repository/InvitacionCuentaRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/repository/TokenRecuperacionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/security/AuthUsuario.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/security/JwtAuthInterceptor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/security/JwtService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/security/WebMvcConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/service/EmpresaService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/service/NotificadorRecuperacion.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/service/ProvisioningService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/service/RegistroConsolaNotificador.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/test/java/com/corpaliv/usuarioservice/controller/UsuarioControllerTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/test/java/com/corpaliv/usuarioservice/security/JwtServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/test/java/com/corpaliv/usuarioservice/service/ProvisioningServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/test/java/com/corpaliv/usuarioservice/service/UsuarioServiceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/checksums/md5-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/checksums/sha1-checksums.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.3.1/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/cache.properties" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/cache.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/FraseRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/FraseRepository.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/SolicitudRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/SolicitudRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/UsuarioRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/Repository/UsuarioRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/SolicitudDataStore.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/SolicitudDataStore.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/UsuarioDataStore.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/UsuarioDataStore.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/RegistroRequest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/RegistroRequest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/SolicitudColaboracion.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/SolicitudColaboracion.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioErrores.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioErrores.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioResponse.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioResponse.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/model/UsuarioUiState.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/components/FechaPickerDialog.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/components/FechaPickerDialog.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/navigation/AppNavigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/navigation/AppNavigation.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ColaboracionScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ColaboracionScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/HomeScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/HomeScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/InfoScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/InfoScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/LoginScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/LoginScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/MisColaboracionesScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/MisColaboracionesScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/RegistroScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/RegistroScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ResumenScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/ResumenScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/SolicitudesScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/screens/SolicitudesScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/SolicitudViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/SolicitudViewModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service.zip" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/.gitattributes" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/mvnw" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/mvnw.cmd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/ColaboracionServiceApplication.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/src/main/resources/application.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/colaboracion-service/src/test/java/com/corpaliv/colaboracionservice/ColaboracionServiceApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/UsuarioViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/ui/viewmodel/UsuarioViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/validation/SolicitudValidator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/validation/SolicitudValidator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/data/network/ApiClient.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/network/ApiClient.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/data/network/ColaboracionApiClient.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/network/ColaboracionApiClient.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/data/network/SolicitudApi.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/data/network/SolicitudService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/corpaliv/data/network/SolicitudService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/data/network/UsuarioApi.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/data/network/UsuarioService.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/ExampleUnitTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/corpaliv/ExampleUnitTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/controller/SolicitudController.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/controller/SolicitudController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/model/SolicitudColaboracion.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/model/SolicitudColaboracion.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/repository/SolicitudRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/repository/SolicitudRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/service/SolicitudService.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/java/com/corpaliv/colaboracionservice/service/SolicitudService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/colaboracion-service/src/test/java/com/corpaliv/colaboracionservice/ColaboracionServiceApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/colaboracion-service/src/test/java/com/corpaliv/colaboracionservice/ColaboracionServiceApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/controller/UsuarioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/controller/UsuarioController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/LoginRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/LoginRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/RegistroRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/RegistroRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/Usuario.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/Usuario.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/UsuarioResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/model/UsuarioResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/repository/UsuarioRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/repository/UsuarioRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/service/UsuarioService.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/java/com/corpaliv/usuarioservice/service/UsuarioService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/microservicios/usuario-service/src/test/java/com/corpaliv/usuarioservice/UsuarioServiceApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/microservicios/usuario-service/src/test/java/com/corpaliv/usuarioservice/UsuarioServiceApplicationTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,7 +198,7 @@
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="99" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\lucab\.android\avd\Pixel_4.avd]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\lucab\.android\avd\Pixel_7_Pro.avd]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -138,61 +259,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6925547340554623" />
-      <entry key="MS500" value="1.9291606742509133" />
-      <entry key="S2" value="1.9817992705948826" />
-      <entry key="S5" value="1.9926795657513536" />
-      <entry key="S10" value="1.9963330596499111" />
-      <entry key="S30" value="1.99877619543878" />
-      <entry key="S60" value="1.9994677539970067" />
-      <entry key="M2" value="2.0101407197461487" />
-      <entry key="M5" value="2.330321354481838" />
-      <entry key="M10" value="4.725515739631387" />
-      <entry key="M15" value="10.929049805166468" />
-      <entry key="M30" value="40.788879028011756" />
-      <entry key="H1" value="88.95699995776671" />
-      <entry key="H2" value="133.7907984790137" />
-      <entry key="H4" value="164.64142180993224" />
-      <entry key="D1" value="196.01176879315693" />
-      <entry key="W1" value="201.9860351393406" />
+      <entry key="MS100" value="1.0007001753540399" />
+      <entry key="MS500" value="1.257269885406393" />
+      <entry key="S2" value="2.3323661495099604" />
+      <entry key="S5" value="3.1268012984824174" />
+      <entry key="S10" value="3.5179331027778393" />
+      <entry key="S30" value="3.827870545914818" />
+      <entry key="S60" value="3.9124122276775646" />
+      <entry key="M2" value="3.9558179904382955" />
+      <entry key="M5" value="3.982387839797049" />
+      <entry key="M10" value="4.030119056658174" />
+      <entry key="M15" value="4.422792358417768" />
+      <entry key="M30" value="11.918935001516102" />
+      <entry key="H1" value="43.165246647200505" />
+      <entry key="H2" value="92.9400779496632" />
+      <entry key="H4" value="138.55137436964176" />
+      <entry key="D1" value="194.302906045247" />
+      <entry key="W1" value="205.98384071894304" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.906027752898124E-258" />
-      <entry key="S10" value="1.704707711712464E-129" />
-      <entry key="S30" value="1.2003322462547422E-43" />
-      <entry key="S60" value="3.7181886837102617E-22" />
-      <entry key="M2" value="2.5002039298435568E-11" />
-      <entry key="M5" value="9.96774045554843E-5" />
-      <entry key="M10" value="0.01694221127239283" />
-      <entry key="M15" value="0.09469848449341785" />
-      <entry key="M30" value="0.5317696519933228" />
-      <entry key="H1" value="1.2623221565586598" />
-      <entry key="H2" value="1.9457306636343845" />
-      <entry key="H4" value="2.415940563170585" />
-      <entry key="D1" value="2.8936537803851143" />
-      <entry key="W1" value="2.984571311857384" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.6929938495243765E-259" />
+      <entry key="S30" value="5.5586580457173995E-87" />
+      <entry key="S60" value="8.001394202204929E-44" />
+      <entry key="M2" value="3.6676894385061114E-22" />
+      <entry key="M5" value="4.625552021083905E-9" />
+      <entry key="M10" value="1.1541267774306733E-4" />
+      <entry key="M15" value="0.0034030263481235317" />
+      <entry key="M30" value="0.1008056072167995" />
+      <entry key="H1" value="0.5496051275425728" />
+      <entry key="H2" value="1.2838757872978854" />
+      <entry key="H4" value="1.9624851912050607" />
+      <entry key="D1" value="2.7951165685821464" />
+      <entry key="W1" value="2.96983581087894" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.585790178894339" />
-      <entry key="MS500" value="1.901870611885556" />
-      <entry key="S2" value="1.974638718829124" />
-      <entry key="S5" value="1.9897872651140749" />
-      <entry key="S10" value="1.9948821898857236" />
-      <entry key="S30" value="1.9982915197302145" />
-      <entry key="S60" value="1.99922521316813" />
-      <entry key="M2" value="2.0100141171784864" />
-      <entry key="M5" value="2.3302131127921677" />
-      <entry key="M10" value="4.741712830262531" />
-      <entry key="M15" value="11.022587491819955" />
-      <entry key="M30" value="41.319041022244555" />
-      <entry key="H1" value="90.21785358948226" />
-      <entry key="H2" value="135.73550944465566" />
-      <entry key="H4" value="167.05675739618454" />
-      <entry key="D1" value="198.9053058908539" />
-      <entry key="W1" value="204.97058935435072" />
+      <entry key="MS100" value="0.13609286220533667" />
+      <entry key="MS500" value="0.8712899337523582" />
+      <entry key="S2" value="2.0709022587973975" />
+      <entry key="S5" value="2.9564108008254513" />
+      <entry key="S10" value="3.415015409767201" />
+      <entry key="S30" value="3.78869939615685" />
+      <entry key="S60" value="3.892150457847247" />
+      <entry key="M2" value="3.9455125229461903" />
+      <entry key="M5" value="3.9782228119873686" />
+      <entry key="M10" value="4.028124543801472" />
+      <entry key="M15" value="4.424705321103825" />
+      <entry key="M30" value="12.018596131400463" />
+      <entry key="H1" value="43.713700550923704" />
+      <entry key="H2" value="94.2229830328818" />
+      <entry key="H4" value="140.51320496146852" />
+      <entry key="D1" value="197.0978803178652" />
+      <entry key="W1" value="208.95365522599013" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -227,9 +348,10 @@
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "luca",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/lucab/Downloads/CORPALIV",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -257,7 +379,7 @@
   </component>
   <component name="RunManager" selected="Android App.KOTLIN.CORPALIV.app">
     <configuration name="KOTLIN.CORPALIV.app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
-      <module name="KOTLIN.CORPALIV.app" />
+      <module name="CORPALIV.app" />
       <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
       <option name="DEPLOY" value="true" />
       <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
@@ -409,8 +531,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.ColaboracionServiceApplication" />
         <item itemvalue="Spring Boot.UsuarioServiceApplication" />
+        <item itemvalue="Spring Boot.ColaboracionServiceApplication" />
         <item itemvalue="Application.ColaboracionServiceApplication (1)" />
         <item itemvalue="Application.ColaboracionServiceApplication" />
       </list>
