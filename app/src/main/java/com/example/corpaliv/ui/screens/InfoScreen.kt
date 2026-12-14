@@ -1,4 +1,3 @@
-
 package com.example.corpaliv.ui.screens
 
 import androidx.compose.foundation.background
@@ -29,16 +28,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-
-data class SeccionContenido(
-    val titulo: String,
-    val descripcion: String,
-    val apartados: List<Pair<String, String>>
-)
+import com.example.corpaliv.model.ContenidoInformativo
 
 @Composable
 fun InfoScreen(
-    contenido: SeccionContenido,
+    contenido: ContenidoInformativo,
     onVolverClick: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
@@ -54,12 +48,11 @@ fun InfoScreen(
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
-            // Encabezado
             Column(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "DESCUBRE CORPALIV",
+                    text = contenido.etiquetaSeccion(),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -82,7 +75,6 @@ fun InfoScreen(
                 )
             }
 
-            // Descripción principal
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(22.dp),
@@ -112,17 +104,12 @@ fun InfoScreen(
                 }
             }
 
-            // Apartados
             if (contenido.apartados.isNotEmpty()) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Text(
-                        text = if (contenido.titulo == "Historias de impacto") {
-                            "Historias reales y experiencias"
-                        } else {
-                            "Descubre nuestros apartados"
-                        },
+                        text = contenido.subtituloApartados(),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -224,7 +211,6 @@ fun InfoScreen(
 
             Spacer(modifier = Modifier.height(2.dp))
 
-            // Botón para regresar
             Button(
                 onClick = onVolverClick,
                 modifier = Modifier

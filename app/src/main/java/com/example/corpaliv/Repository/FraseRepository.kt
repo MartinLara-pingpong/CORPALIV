@@ -12,15 +12,17 @@ class FraseRepository(
 ) {
 
     suspend fun obtenerFrase(): FraseResponse {
-
         val fraseOriginal = fraseApi.obtenerFrase()
 
-        val traduccion = traduccionApi.traducir(
-            texto = fraseOriginal.quote
-        )
+        val textoTraducido = try {
+            val traduccion = traduccionApi.traducir(texto = fraseOriginal.quote)
+            traduccion.responseData.translatedText
+                .takeIf { it.isNotBlank() }
+                ?: fraseOriginal.quote
+        } catch (_: Exception) {
+            fraseOriginal.quote
+        }
 
-        return fraseOriginal.copy(
-            quote = traduccion.responseData.translatedText
-        )
+        return fraseOriginal.copy(quote = textoTraducido)
     }
 }

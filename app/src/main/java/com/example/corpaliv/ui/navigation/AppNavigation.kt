@@ -1,22 +1,20 @@
-
 package com.example.corpaliv.ui.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.corpaliv.ui.screens.ColaboracionScreen
-import com.example.corpaliv.ui.screens.HomeScreen
-import com.example.corpaliv.ui.screens.InfoScreen
-import com.example.corpaliv.ui.screens.LoginScreen
-import com.example.corpaliv.ui.screens.RegistroScreen
-import com.example.corpaliv.ui.screens.ResumenScreen
-import com.example.corpaliv.ui.screens.SeccionContenido
-import com.example.corpaliv.ui.screens.SolicitudesScreen
+import com.example.corpaliv.model.HistoriaImpacto
+import com.example.corpaliv.model.ProgramaInstitucional
+import com.example.corpaliv.ui.screens.*
 import com.example.corpaliv.ui.viewmodel.SolicitudViewModel
 import com.example.corpaliv.ui.viewmodel.UsuarioViewModel
-import com.example.corpaliv.ui.screens.MisColaboracionesScreen
+
 @Composable
 fun AppNavigation(navController: NavHostController) {
 
@@ -25,28 +23,43 @@ fun AppNavigation(navController: NavHostController) {
 
     NavHost(
         navController = navController,
-        startDestination = "inicio"
+        startDestination = "inicio",
+        enterTransition = {
+            slideIntoContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                animationSpec = tween(280)
+            ) + fadeIn(animationSpec = tween(280))
+        },
+        exitTransition = {
+            slideOutOfContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                animationSpec = tween(280)
+            ) + fadeOut(animationSpec = tween(200))
+        },
+        popEnterTransition = {
+            slideIntoContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                animationSpec = tween(280)
+            ) + fadeIn(animationSpec = tween(280))
+        },
+        popExitTransition = {
+            slideOutOfContainer(
+                towards = AnimatedContentTransitionScope.SlideDirection.Right,
+                animationSpec = tween(280)
+            ) + fadeOut(animationSpec = tween(200))
+        }
     ) {
 
-        // Pantalla principal
         composable("inicio") {
             HomeScreen(
-                onRegistroClick = {
-                    navController.navigate("registro")
-                },
-                onLoginClick = {
-                    navController.navigate("login")
-                },
-                onColaborarClick = {
-                    navController.navigate("colaboracion")
-                },
-                onSeccionClick = { seccion ->
-                    navController.navigate(seccion)
-                },
+                onRegistroClick = { navController.navigate("registro") },
+                onLoginClick = { navController.navigate("login") },
+                onColaborarClick = { navController.navigate("colaboracion") },
+                onSeccionClick = { seccion -> navController.navigate(seccion) },
                 usuarioViewModel = usuarioViewModel
-            )}
+            )
+        }
 
-        // Registro de usuarios
         composable("registro") {
             RegistroScreen(
                 onRegistroClick = {
@@ -55,34 +68,26 @@ fun AppNavigation(navController: NavHostController) {
                     }
                 },
                 onVolverInicio = {
-                    navController.popBackStack(
-                        route = "inicio",
-                        inclusive = false
-                    )
+                    navController.popBackStack(route = "inicio", inclusive = false)
                 },
                 usuarioViewModel = usuarioViewModel
             )
         }
 
-        // Inicio de sesión
         composable("login") {
             LoginScreen(
                 onLoginSuccess = {
                     navController.navigate("resumen") {
-                        popUpTo("inicio") {
-                            inclusive = true
-                        }
+                        popUpTo("inicio") { inclusive = false }
                         launchSingleTop = true
                     }
                 },
-                onRegistroClick = {
-                    navController.navigate("registro")
-                },
+                onRegistroClick = { navController.navigate("registro") },
+                onRecuperarClick = { navController.navigate("recuperacion") },
+                onInvitacionClick = { navController.navigate("aceptar_invitacion") },
                 onVolverInicio = {
                     navController.navigate("inicio") {
-                        popUpTo("inicio") {
-                            inclusive = false
-                        }
+                        popUpTo("inicio") { inclusive = false }
                         launchSingleTop = true
                     }
                 },
@@ -90,33 +95,45 @@ fun AppNavigation(navController: NavHostController) {
             )
         }
 
-        // Resumen del usuario
-        // Resumen del usuario
+        composable("recuperacion") {
+            RecuperacionScreen(
+                usuarioViewModel = usuarioViewModel,
+                onVolverLogin = { navController.popBackStack() }
+            )
+        }
+
+        composable("aceptar_invitacion") {
+            AceptarInvitacionScreen(
+                viewModel = usuarioViewModel,
+                onAceptada = {
+                    navController.navigate("resumen") {
+                        popUpTo("inicio") { inclusive = false }
+                        launchSingleTop = true
+                    }
+                },
+                onVolver = { navController.popBackStack() }
+            )
+        }
+
         composable("resumen") {
             ResumenScreen(
                 usuarioViewModel = usuarioViewModel,
                 onVolverInicio = {
-                    navController.navigate("inicio") {
-                        launchSingleTop = true
-                    }
+                    navController.navigate("inicio") { launchSingleTop = true }
                 },
                 onCerrarSesion = {
                     usuarioViewModel.cerrarSesion()
-
                     navController.navigate("inicio") {
-                        popUpTo("inicio") {
-                            inclusive = false
-                        }
+                        popUpTo("inicio") { inclusive = false }
                         launchSingleTop = true
                     }
                 },
-                onMisColaboracionesClick = {
-                    navController.navigate("mis_colaboraciones")
-                }
+                onMisColaboracionesClick = { navController.navigate("mis_colaboraciones") },
+                onGestionSolicitudesClick = { navController.navigate("solicitudes") },
+                onAdminUsuariosClick = { navController.navigate("admin_usuarios") }
             )
         }
 
-// Historial de colaboraciones del usuario
         composable("mis_colaboraciones") {
             MisColaboracionesScreen(
                 onVolverClick = { navController.popBackStack() },
@@ -125,34 +142,35 @@ fun AppNavigation(navController: NavHostController) {
             )
         }
 
-        // Colaboración
+        composable("admin_usuarios") {
+            AdminUsuariosScreen(
+                usuarioViewModel = usuarioViewModel,
+                onVolverClick = { navController.popBackStack() }
+            )
+        }
+
         composable("colaboracion") {
             ColaboracionScreen(
-                onVolverClick = {
-                    navController.popBackStack()
-                },
-                onVerSolicitudesClick = {
-                    navController.navigate("solicitudes")
-                },
+                onVolverClick = { navController.popBackStack() },
+                onVerSolicitudesClick = { navController.navigate("solicitudes") },
+                onVerMisColaboracionesClick = { navController.navigate("mis_colaboraciones") },
+                onLoginClick = { navController.navigate("login") },
                 usuarioViewModel = usuarioViewModel,
                 solicitudViewModel = solicitudViewModel
             )
         }
 
-        // Solicitudes
         composable("solicitudes") {
             SolicitudesScreen(
                 solicitudViewModel = solicitudViewModel,
-                onVolverClick = {
-                    navController.popBackStack()
-                }
+                usuarioViewModel = usuarioViewModel,
+                onVolverClick = { navController.popBackStack() }
             )
         }
 
-        // Información institucional
         composable("institucion") {
             InfoScreen(
-                contenido = SeccionContenido(
+                contenido = ProgramaInstitucional(
                     titulo = "Quiénes somos",
                     descripcion = "CORPALIV es una organización sin fines de lucro " +
                             "que promueve la autonomía, la participación y la inclusión " +
@@ -162,28 +180,23 @@ fun AppNavigation(navController: NavHostController) {
                                 "Promover oportunidades de participación, autonomía " +
                                 "e inclusión social y laboral para las personas con " +
                                 "discapacidad múltiple.",
-
                         "Escuela Especial Jan Van Dijk" to
                                 "Forma parte del contexto institucional de CORPALIV, " +
                                 "orientado al desarrollo y la participación de las " +
                                 "personas con discapacidad múltiple.",
-
                         "Alba Lab" to
                                 "Es la red sociolaboral vinculada a CORPALIV, que " +
                                 "desarrolla iniciativas de formación, preparación " +
                                 "para el empleo, producción y comercialización."
                     )
                 ),
-                onVolverClick = {
-                    navController.popBackStack()
-                }
+                onVolverClick = { navController.popBackStack() }
             )
         }
 
-        // Programas de inclusión
         composable("programas") {
             InfoScreen(
-                contenido = SeccionContenido(
+                contenido = ProgramaInstitucional(
                     titulo = "Programas de inclusión",
                     descripcion = "CORPALIV y Alba Lab impulsan iniciativas " +
                             "orientadas a la formación, la preparación para el empleo " +
@@ -193,28 +206,23 @@ fun AppNavigation(navController: NavHostController) {
                                 "Desarrollo de habilidades y preparación para " +
                                 "favorecer la participación y las oportunidades " +
                                 "de empleo.",
-
                         "Inclusión sociolaboral" to
                                 "Iniciativas destinadas a promover la autonomía, " +
                                 "la participación y las oportunidades de inclusión " +
                                 "en el entorno social y laboral.",
-
                         "Vinculación empresarial" to
                                 "Colaboración con empresas, familias y donantes " +
                                 "para impulsar oportunidades de participación " +
                                 "y colaboración con impacto social."
                     )
                 ),
-                onVolverClick = {
-                    navController.popBackStack()
-                }
+                onVolverClick = { navController.popBackStack() }
             )
         }
 
-        // Productos y servicios
         composable("catalogo") {
             InfoScreen(
-                contenido = SeccionContenido(
+                contenido = ProgramaInstitucional(
                     titulo = "Productos y servicios",
                     descripcion = "Alba Lab desarrolla actividades de producción " +
                             "y comercialización de productos, además de iniciativas " +
@@ -225,27 +233,22 @@ fun AppNavigation(navController: NavHostController) {
                                 "de comercialización vinculados a sus iniciativas. " +
                                 "La disponibilidad concreta debe consultarse con " +
                                 "la organización.",
-
                         "Servicios e iniciativas de colaboración" to
                                 "La vinculación empresarial permite explorar " +
                                 "alternativas relacionadas con la inclusión " +
                                 "sociolaboral y el impacto social.",
-
                         "Responsabilidad social empresarial" to
                                 "CORPALIV trabaja con empresas, familias y donantes " +
                                 "para impulsar oportunidades de inclusión sociolaboral."
                     )
                 ),
-                onVolverClick = {
-                    navController.popBackStack()
-                }
+                onVolverClick = { navController.popBackStack() }
             )
         }
 
-        // Historias de personas y experiencias documentadas por CORPALIV
         composable("historias") {
             InfoScreen(
-                contenido = SeccionContenido(
+                contenido = HistoriaImpacto(
                     titulo = "Historias de impacto",
                     descripcion = "Personas y experiencias recogidas en publicaciones " +
                             "de CORPALIV. Consulta las fuentes originales para conocer " +
@@ -259,7 +262,6 @@ fun AppNavigation(navController: NavHostController) {
                                 "colaborativo que permitió preparar más de 4.500 regalos.\n\n" +
                                 "Publicación oficial:\n" +
                                 "https://corpaliv.cl/alianzas-bgift-desde-el-inicio-con-alba-lab-y-vamos-por-mas/",
-
                         "Catalina Salazar — Alba Lab" to
                                 "En la publicación del aniversario de Alba Lab se " +
                                 "presenta la trayectoria de la red sociolaboral, su " +
@@ -268,7 +270,6 @@ fun AppNavigation(navController: NavHostController) {
                                 "empresas y organizaciones colaboradoras.\n\n" +
                                 "Publicación oficial:\n" +
                                 "https://corpaliv.cl/albalab-cumplimos-un-ano/",
-
                         "Alejandra Mahecha, Nicolás Hormando Vaca Díez Trillo " +
                                 "y Nathaly Molina Gómez — voluntariado" to
                                 "Una publicación de CORPALIV presenta una iniciativa " +
@@ -279,9 +280,7 @@ fun AppNavigation(navController: NavHostController) {
                                 "https://corpaliv.cl/escribenos-tu-historia-especial/"
                     )
                 ),
-                onVolverClick = {
-                    navController.popBackStack()
-                }
+                onVolverClick = { navController.popBackStack() }
             )
         }
     }

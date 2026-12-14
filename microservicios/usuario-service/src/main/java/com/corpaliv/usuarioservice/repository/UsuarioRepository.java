@@ -1,4 +1,3 @@
-
 package com.corpaliv.usuarioservice.repository;
 
 import com.corpaliv.usuarioservice.model.Usuario;
@@ -12,5 +11,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean existsByCorreo(String correo);
 
+    boolean existsByCorreoIgnoreCase(String correo);
+
     Optional<Usuario> findByCorreo(String correo);
+
+    Optional<Usuario> findByCorreoIgnoreCase(String correo);
 }

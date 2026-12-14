@@ -1,129 +1,103 @@
-
 package com.example.corpaliv.data
 
 import android.content.Context
-import android.util.Base64
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.corpaliv.model.ParticipanteCorpaliv
+import com.example.corpaliv.model.RolUsuario
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import java.security.SecureRandom
-import javax.crypto.SecretKeyFactory
-import javax.crypto.spec.PBEKeySpec
 
 private val Context.usuarioDataStore by preferencesDataStore(
     name = "corpaliv_usuario"
 )
 
 data class UsuarioGuardado(
-    val nombre: String = "",
-    val correo: String = "",
-    val direccion: String = ""
-)
+    val id: Long = 0L,
+    override val nombre: String = "",
+    override val correo: String = "",
+    val direccion: String = "",
+    val rol: RolUsuario = RolUsuario.DONANTE,
+    val activo: Boolean = true,
+    val token: String = "",
+    val empresaId: Long? = null,
+    val empresaNombre: String? = null
+) : ParticipanteCorpaliv() {
+
+    override fun resumenParticipacion(): String {
+        return "$nombre · ${rol.etiqueta}"
+    }
+}
+
+interface SesionLocalStorage {
+    val usuario: Flow<UsuarioGuardado?>
+    suspend fun guardarSesion(usuario: UsuarioGuardado)
+    suspend fun obtenerSesion(): UsuarioGuardado?
+    suspend fun cerrarSesion()
+}
 
 class UsuarioDataStore(
     private val context: Context
-) {
+) : SesionLocalStorage {
 
     private object Keys {
+        val ID = longPreferencesKey("usuario_id")
         val NOMBRE = stringPreferencesKey("nombre")
         val CORREO = stringPreferencesKey("correo")
         val DIRECCION = stringPreferencesKey("direccion")
-        val SAL = stringPreferencesKey("clave_salt")
-        val HASH = stringPreferencesKey("clave_hash")
+        val ROL = stringPreferencesKey("rol")
+        val ACTIVO = booleanPreferencesKey("activo")
+        val TOKEN = stringPreferencesKey("token")
+        val EMPRESA_ID = longPreferencesKey("empresa_id")
+        val EMPRESA_NOMBRE = stringPreferencesKey("empresa_nombre")
     }
 
-    val usuario: Flow<UsuarioGuardado> =
+    override val usuario: Flow<UsuarioGuardado?> =
         context.usuarioDataStore.data.map { preferencias ->
-            UsuarioGuardado(
-                nombre = preferencias[Keys.NOMBRE] ?: "",
-                correo = preferencias[Keys.CORREO] ?: "",
-                direccion = preferencias[Keys.DIRECCION] ?: ""
-            )
+            val correo = preferencias[Keys.CORREO].orEmpty()
+            val token = preferencias[Keys.TOKEN].orEmpty()
+            if (correo.isBlank() || token.isBlank()) {
+                null
+            } else {
+                UsuarioGuardado(
+                    id = preferencias[Keys.ID] ?: 0L,
+                    nombre = preferencias[Keys.NOMBRE].orEmpty(),
+                    correo = correo,
+                    direccion = preferencias[Keys.DIRECCION].orEmpty(),
+                    rol = RolUsuario.desdeTexto(preferencias[Keys.ROL]),
+                    activo = preferencias[Keys.ACTIVO] ?: true,
+                    token = token,
+                    empresaId = preferencias[Keys.EMPRESA_ID],
+                    empresaNombre = preferencias[Keys.EMPRESA_NOMBRE]
+                )
+            }
         }
 
-    suspend fun registrarCuenta(
-        nombre: String,
-        correo: String,
-        direccion: String,
-        clave: String
-    ): Boolean {
-        val correoNormalizado = correo.trim().lowercase()
-        val preferenciasActuales = context.usuarioDataStore.data.first()
-
-        if (
-            preferenciasActuales[Keys.CORREO] == correoNormalizado &&
-            preferenciasActuales[Keys.HASH] != null
-        ) {
-            return false
-        }
-
-        val sal = ByteArray(16)
-        SecureRandom().nextBytes(sal)
-
-        val hash = generarHash(clave, sal)
-
+    override suspend fun guardarSesion(usuario: UsuarioGuardado) {
         context.usuarioDataStore.edit { preferencias ->
-            preferencias[Keys.NOMBRE] = nombre.trim()
-            preferencias[Keys.CORREO] = correoNormalizado
-            preferencias[Keys.DIRECCION] = direccion.trim()
-            preferencias[Keys.SAL] = Base64.encodeToString(
-                sal,
-                Base64.NO_WRAP
-            )
-            preferencias[Keys.HASH] = Base64.encodeToString(
-                hash,
-                Base64.NO_WRAP
-            )
+            preferencias[Keys.ID] = usuario.id
+            preferencias[Keys.NOMBRE] = usuario.nombre.trim()
+            preferencias[Keys.CORREO] = usuario.correo.trim().lowercase()
+            preferencias[Keys.DIRECCION] = usuario.direccion.trim()
+            preferencias[Keys.ROL] = usuario.rol.name
+            preferencias[Keys.ACTIVO] = usuario.activo
+            preferencias[Keys.TOKEN] = usuario.token
+            usuario.empresaId?.let { preferencias[Keys.EMPRESA_ID] = it } ?: preferencias.remove(Keys.EMPRESA_ID)
+            usuario.empresaNombre?.let { preferencias[Keys.EMPRESA_NOMBRE] = it } ?: preferencias.remove(Keys.EMPRESA_NOMBRE)
         }
-
-        return true
     }
 
-    suspend fun validarCredenciales(
-        correo: String,
-        clave: String
-    ): Boolean {
-        val preferencias = context.usuarioDataStore.data.first()
-
-        val correoGuardado = preferencias[Keys.CORREO] ?: return false
-        val salGuardada = preferencias[Keys.SAL] ?: return false
-        val hashGuardado = preferencias[Keys.HASH] ?: return false
-
-        if (correo.trim().lowercase() != correoGuardado) {
-            return false
-        }
-
-        val sal = Base64.decode(salGuardada, Base64.NO_WRAP)
-        val hashEsperado = Base64.decode(hashGuardado, Base64.NO_WRAP)
-        val hashIntroducido = generarHash(clave, sal)
-
-        return java.security.MessageDigest.isEqual(
-            hashEsperado,
-            hashIntroducido
-        )
+    override suspend fun obtenerSesion(): UsuarioGuardado? {
+        return usuario.first()
     }
 
-    private fun generarHash(
-        clave: String,
-        sal: ByteArray
-    ): ByteArray {
-        val especificacion = PBEKeySpec(
-            clave.toCharArray(),
-            sal,
-            120_000,
-            256
-        )
-
-        return try {
-            SecretKeyFactory
-                .getInstance("PBKDF2WithHmacSHA256")
-                .generateSecret(especificacion)
-                .encoded
-        } finally {
-            especificacion.clearPassword()
+    override suspend fun cerrarSesion() {
+        context.usuarioDataStore.edit { preferencias ->
+            preferencias.clear()
         }
     }
 }
