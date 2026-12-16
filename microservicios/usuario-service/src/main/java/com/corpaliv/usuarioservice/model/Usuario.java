@@ -1,11 +1,12 @@
-
 package com.corpaliv.usuarioservice.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "usuarios")
-public class Usuario {
+public class Usuario extends EntidadAuditable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,7 +24,29 @@ public class Usuario {
     @Column(nullable = false, length = 250)
     private String direccion;
 
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(length = 30)
+    private RolUsuario rol = RolUsuario.DONANTE;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "empresa_id")
+    private Empresa empresa;
+
+    @Column
+    private Boolean activo = true;
+
     public Usuario() {
+    }
+
+    @Override
+    protected void inicializarCamposPorDefecto() {
+        if (this.rol == null) {
+            this.rol = RolUsuario.DONANTE;
+        }
+        if (this.activo == null) {
+            this.activo = true;
+        }
     }
 
     public Long getId() {
@@ -64,5 +87,29 @@ public class Usuario {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    public RolUsuario getRol() {
+        return rol != null ? rol : RolUsuario.DONANTE;
+    }
+
+    public void setRol(RolUsuario rol) {
+        this.rol = rol != null ? rol : RolUsuario.DONANTE;
+    }
+
+    public Empresa getEmpresa() {
+        return empresa;
+    }
+
+    public void setEmpresa(Empresa empresa) {
+        this.empresa = empresa;
+    }
+
+    public Boolean getActivo() {
+        return activo != null ? activo : Boolean.TRUE;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo != null ? activo : Boolean.TRUE;
     }
 }

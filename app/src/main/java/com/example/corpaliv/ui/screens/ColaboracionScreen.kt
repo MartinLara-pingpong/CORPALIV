@@ -64,12 +64,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.corpaliv.model.RolUsuario
 import com.example.corpaliv.model.SolicitudColaboracion
+import com.example.corpaliv.model.TipoColaboracion
 import com.example.corpaliv.ui.viewmodel.SolicitudViewModel
 import com.example.corpaliv.ui.viewmodel.UsuarioViewModel
 import java.util.UUID
 import com.example.corpaliv.ui.components.IconoError
 import com.example.corpaliv.ui.components.rememberAbrirCamara
+import com.example.corpaliv.ui.components.rememberAbrirGaleria
 
 private val ColAzul = Color(0xFF102C50)
 private val ColAzulMedio = Color(0xFF245B91)
@@ -81,14 +84,17 @@ private val ColGris = Color(0xFF63738A)
 fun ColaboracionScreen(
     onVolverClick: () -> Unit,
     onVerSolicitudesClick: () -> Unit,
+    onVerMisColaboracionesClick: () -> Unit,
+    onLoginClick: () -> Unit,
     solicitudViewModel: SolicitudViewModel = viewModel(),
     usuarioViewModel: UsuarioViewModel = viewModel()
 ) {
     val uiState by solicitudViewModel.uiState.collectAsState()
     val formulario by solicitudViewModel.formularioState.collectAsState()
 
-    // CAMBIO: obtenemos el usuario que ha iniciado sesión.
     val usuarioActual by usuarioViewModel.usuarioActual.collectAsState()
+    val sesionIniciada = usuarioActual != null
+    val puedeGestionarTodas = usuarioActual?.rol?.puedeGestionarSolicitudes() == true
 
     var mostrarDatePicker by remember { mutableStateOf(false) }
 
@@ -119,8 +125,35 @@ fun ColaboracionScreen(
         }
     )
 
-    LaunchedEffect(solicitudViewModel) {
-        solicitudViewModel.cargarSolicitudes()
+    val abrirGaleria = rememberAbrirGaleria(
+        onImagen = { bitmap ->
+            if (bitmap != null) solicitudViewModel.actualizarFotografia(bitmap)
+        },
+        onPermisoDenegado = {
+            solicitudViewModel.actualizarErrorFotografia(
+                "Permiso de galería denegado. Puedes activarlo en Ajustes."
+            )
+        },
+        onError = { mensaje ->
+            solicitudViewModel.actualizarErrorFotografia(mensaje)
+        }
+    )
+
+    LaunchedEffect(usuarioActual?.correo, usuarioActual?.rol) {
+        usuarioActual?.let { user ->
+            if (formulario.nombre.isBlank()) {
+                solicitudViewModel.actualizarNombre(user.nombre)
+            }
+            if (formulario.correo.isBlank()) {
+                solicitudViewModel.actualizarCorreo(user.correo)
+            }
+            val tipoInicial = when (user.rol) {
+                RolUsuario.DONANTE -> TipoColaboracion.VOLUNTARIADO
+                RolUsuario.ENCARGADO_EMPRESA -> TipoColaboracion.ALIANZA_EMPRESARIAL
+                else -> null
+            }
+            tipoInicial?.let(solicitudViewModel::actualizarTipoColaboracion)
+        }
     }
 
     if (mostrarAvisoDonacion) {
@@ -436,18 +469,64 @@ fun ColaboracionScreen(
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Text(
-                        "Quiero colaborar con CORPALIV",
+                        when (usuarioActual?.rol) {
+                            RolUsuario.DONANTE -> "Quiero ofrecer mi tiempo"
+                            RolUsuario.ENCARGADO_EMPRESA -> "Quiero proponer una alianza"
+                            else -> "Quiero colaborar con CORPALIV"
+                        },
                         color = ColAzul,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Bold
                     )
 
                     Text(
-                        "Completa tus datos para que podamos conocer " +
-                                "tu interés en colaborar.",
+                        when (usuarioActual?.rol) {
+                            RolUsuario.DONANTE -> "Cuéntanos en qué actividades puedes participar y cuándo tienes disponibilidad."
+                            RolUsuario.ENCARGADO_EMPRESA -> "Cuéntanos qué tipo de alianza, patrocinio o aporte puede ofrecer tu empresa."
+                            else -> "Completa tus datos para que podamos conocer tu interés en colaborar."
+                        },
                         color = ColGris,
                         fontSize = 13.sp
                     )
+
+                    Text(
+                        "Tipo de colaboración",
+                        color = ColAzul,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        TipoColaboracion.entries.forEach { tipo ->
+                            val seleccionado = formulario.tipoColaboracion == tipo
+                            OutlinedButton(
+                                onClick = { solicitudViewModel.actualizarTipoColaboracion(tipo) },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = if (seleccionado) Color(0xFFEAF6F0) else Color.White,
+                                    contentColor = ColAzul
+                                ),
+                                border = BorderStroke(
+                                    width = 1.dp,
+                                    color = if (seleccionado) ColVerde else Color(0xFFD8E0EA)
+                                )
+                            ) {
+                                Text(
+                                    text = when (tipo) {
+                                        TipoColaboracion.VOLUNTARIADO -> "Voluntariado"
+                                        TipoColaboracion.ALIANZA_EMPRESARIAL -> "Alianza"
+                                        TipoColaboracion.DONACION -> "Donación"
+                                    },
+                                    fontSize = 11.sp,
+                                    fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Medium
+                                )
+                            }
+                        }
+                    }
 
                     OutlinedTextField(
                         value = formulario.nombre,
@@ -588,18 +667,28 @@ fun ColaboracionScreen(
                         )
                     }
 
-                    OutlinedButton(
-                        onClick = { abrirCamara() },
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(
-                            if (formulario.fotografia == null) {
-                                "📷 Tomar fotografía"
-                            } else {
-                                "📷 Cambiar fotografía"
-                            }
-                        )
+                        OutlinedButton(
+                            onClick = { abrirCamara() },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Text(
+                                if (formulario.fotografia == null) "📷 Cámara" else "📷 Cambiar",
+                                fontSize = 13.sp
+                            )
+                        }
+
+                        OutlinedButton(
+                            onClick = { abrirGaleria() },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Text("🖼️ Galería", fontSize = 13.sp)
+                        }
                     }
 
                     if (formulario.fotografia != null) {
@@ -749,12 +838,13 @@ fun ColaboracionScreen(
                 onClick = {
                     if (uiState.enviando) return@Button
 
-                    // CAMBIO: utilizamos el usuario autenticado.
-                    val correoUsuario = usuarioActual?.correo.orEmpty()
+                    val usuario = usuarioActual
+                    val correoUsuario = usuario?.correo.orEmpty()
+                    val tokenUsuario = usuario?.token.orEmpty()
 
-                    if (correoUsuario.isBlank()) {
+                    if (correoUsuario.isBlank() || tokenUsuario.isBlank()) {
                         solicitudViewModel.actualizarErrorFotografia(
-                            "No se identifica una cuenta. Inicia sesión antes de enviar la solicitud."
+                            "Inicia sesión con tu cuenta antes de enviar una solicitud."
                         )
                         return@Button
                     }
@@ -764,9 +854,7 @@ fun ColaboracionScreen(
                     }
 
                     val datos = solicitudViewModel.formularioState.value
-                    val edadValidada = datos.edad.toIntOrNull()
-
-                    if (edadValidada == null) return@Button
+                    val edadValidada = datos.edad.toIntOrNull() ?: return@Button
 
                     val idSolicitud = UUID.randomUUID().toString()
 
@@ -787,7 +875,7 @@ fun ColaboracionScreen(
                     solicitudViewModel.actualizarErrorFotografia(null)
 
                     solicitudViewModel.guardarSolicitud(
-                        SolicitudColaboracion(
+                        solicitud = SolicitudColaboracion(
                             id = idSolicitud,
                             nombre = datos.nombre.trim(),
                             correo = datos.correo.trim().lowercase(),
@@ -798,13 +886,11 @@ fun ColaboracionScreen(
                             disponibilidadRegular = datos.disponibilidadRegular,
                             recibirNovedades = datos.recibirNovedades,
                             rutaFotografia = nombreArchivo,
-                            telefono = if (datos.aceptaContacto) {
-                                datos.telefono.trim()
-                            } else {
-                                ""
-                            },
-                            propietarioCorreo = correoUsuario.trim().lowercase()
-                        )
+                            telefono = if (datos.aceptaContacto) datos.telefono.trim() else "",
+                            propietarioCorreo = correoUsuario.trim().lowercase(),
+                            tipoColaboracion = datos.tipoColaboracion.name
+                        ),
+                        token = tokenUsuario
                     )
                 },
                 modifier = Modifier
@@ -833,20 +919,54 @@ fun ColaboracionScreen(
                 }
             }
 
-            OutlinedButton(
-                onClick = onVerSolicitudesClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = ColAzul
-                )
-            ) {
-                Text(
-                    "Ver solicitudes de colaboración →",
-                    fontWeight = FontWeight.SemiBold
-                )
+            if (puedeGestionarTodas) {
+                OutlinedButton(
+                    onClick = onVerSolicitudesClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = ColAzul
+                    )
+                ) {
+                    Text(
+                        "Gestionar todas las solicitudes →",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            } else if (sesionIniciada) {
+                OutlinedButton(
+                    onClick = onVerMisColaboracionesClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = ColAzul
+                    )
+                ) {
+                    Text(
+                        "Ver mis colaboraciones →",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            } else {
+                OutlinedButton(
+                    onClick = onLoginClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = ColAzul
+                    )
+                ) {
+                    Text(
+                        "Iniciar sesión para enviar solicitud →",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
 
             OutlinedButton(

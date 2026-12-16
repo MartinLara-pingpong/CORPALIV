@@ -1,5 +1,8 @@
 # Gradle files
 .gradle/
+.gradle-validation-home/
+.gradle-validation-run/
+.m2-validation/
 build/
 .kotlin/
 
@@ -27,6 +30,13 @@ render.experimental.xml
 # Keystore files
 *.jks
 *.keystore
+keystore.properties
+keystore/
+
+# Environment files
+.env
+*.env
+!.env.example
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json

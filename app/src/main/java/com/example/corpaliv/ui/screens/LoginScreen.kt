@@ -1,32 +1,21 @@
-
 package com.example.corpaliv.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,16 +36,16 @@ private val LoginError = Color(0xFFB3261E)
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
     onRegistroClick: () -> Unit,
+    onRecuperarClick: () -> Unit,
+    onInvitacionClick: () -> Unit,
     onVolverInicio: () -> Unit,
     usuarioViewModel: UsuarioViewModel
 ) {
     var correo by rememberSaveable { mutableStateOf("") }
     var clave by rememberSaveable { mutableStateOf("") }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
-    var cargando by rememberSaveable { mutableStateOf(false) }
 
-    val errorCorreo = error != null
-    val errorClave = error != null
+    val loginErrores by usuarioViewModel.loginErrores.collectAsState()
+    val authEstado by usuarioViewModel.authEstado.collectAsState()
 
     Column(
         modifier = Modifier
@@ -69,9 +58,7 @@ fun LoginScreen(
     ) {
         Spacer(modifier = Modifier.height(12.dp))
 
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Column(
                 modifier = Modifier
                     .size(66.dp)
@@ -131,19 +118,18 @@ fun LoginScreen(
                 value = correo,
                 onValueChange = {
                     correo = it
-                    error = null
+                    usuarioViewModel.limpiarErroresLogin()
                 },
                 label = { Text("Correo electrónico") },
                 placeholder = { Text("nombre@correo.com") },
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email
-                ),
-                isError = errorCorreo,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                isError = loginErrores.correo != null,
+                supportingText = { loginErrores.correo?.let { Text(it) } },
                 trailingIcon = {
-                    if (errorCorreo) {
+                    if (loginErrores.correo != null) {
                         Icon(
                             imageVector = Icons.Default.Warning,
-                            contentDescription = "Error de acceso",
+                            contentDescription = "Error de correo",
                             tint = LoginError
                         )
                     }
@@ -157,19 +143,18 @@ fun LoginScreen(
                 value = clave,
                 onValueChange = {
                     clave = it
-                    error = null
+                    usuarioViewModel.limpiarErroresLogin()
                 },
                 label = { Text("Contraseña") },
                 visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Password
-                ),
-                isError = errorClave,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                isError = loginErrores.clave != null,
+                supportingText = { loginErrores.clave?.let { Text(it) } },
                 trailingIcon = {
-                    if (errorClave) {
+                    if (loginErrores.clave != null) {
                         Icon(
                             imageVector = Icons.Default.Warning,
-                            contentDescription = "Error de acceso",
+                            contentDescription = "Error de contraseña",
                             tint = LoginError
                         )
                     }
@@ -179,38 +164,34 @@ fun LoginScreen(
                 singleLine = true
             )
 
-            if (error != null) {
-                Text(
-                    text = error!!,
-                    color = LoginError,
-                    fontSize = 13.sp,
-                    lineHeight = 18.sp
-                )
+            AnimatedVisibility(
+                visible = authEstado.errorGeneral != null,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                authEstado.errorGeneral?.let {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFFFDECEC)
+                    ) {
+                        Text(
+                            text = it,
+                            modifier = Modifier.padding(12.dp),
+                            color = LoginError,
+                            fontSize = 13.sp
+                        )
+                    }
+                }
             }
 
             Button(
                 onClick = {
-                    if (correo.isBlank() || clave.isBlank()) {
-                        error = "Completa el correo y la contraseña."
-                    } else {
-                        cargando = true
-                        error = null
-
-                        usuarioViewModel.iniciarSesion(
-                            correo.trim(),
-                            clave
-                        ) { valido ->
-                            cargando = false
-
-                            if (valido) {
-                                onLoginSuccess()
-                            } else {
-                                error = "Correo o contraseña incorrectos."
-                            }
-                        }
+                    usuarioViewModel.iniciarSesion(correo, clave) { valido ->
+                        if (valido) onLoginSuccess()
                     }
                 },
-                enabled = !cargando,
+                enabled = !authEstado.cargando,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
@@ -220,10 +201,33 @@ fun LoginScreen(
                     contentColor = Color.White
                 )
             ) {
+                if (authEstado.cargando) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        color = Color.White,
+                        strokeWidth = 2.dp
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text("Comprobando...")
+                } else {
+                    Text(
+                        text = "Entrar",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
+                    )
+                }
+            }
+
+            TextButton(
+                onClick = {
+                    usuarioViewModel.reiniciarRecuperacion()
+                    onRecuperarClick()
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(
-                    text = if (cargando) "Comprobando..." else "Entrar",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp
+                    text = "¿Olvidaste tu contraseña?",
+                    color = LoginAzul
                 )
             }
 
@@ -235,6 +239,10 @@ fun LoginScreen(
                     text = "¿No tienes cuenta? Regístrate",
                     color = LoginAzul
                 )
+            }
+
+            TextButton(onClick = onInvitacionClick, modifier = Modifier.fillMaxWidth()) {
+                Text("Tengo un código de invitación", color = LoginAzul)
             }
         }
 

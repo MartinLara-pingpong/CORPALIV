@@ -1,31 +1,22 @@
-
 package com.example.corpaliv.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,6 +25,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.corpaliv.model.RolUsuario
+import com.example.corpaliv.ui.components.rememberObtenerUbicacion
 import com.example.corpaliv.ui.viewmodel.UsuarioViewModel
 
 private val RegistroAzul = Color(0xFF102C50)
@@ -50,6 +43,23 @@ fun RegistroScreen(
 ) {
     val uiState by usuarioViewModel.uiState.collectAsState()
     val errores by usuarioViewModel.errores.collectAsState()
+    val authEstado by usuarioViewModel.authEstado.collectAsState()
+    var mensajeUbicacion by remember { mutableStateOf<String?>(null) }
+    var ubicacionCargando by remember { mutableStateOf(false) }
+
+    val obtenerUbicacion = rememberObtenerUbicacion(
+        onUbicacionObtenida = { direccionDetectada ->
+            usuarioViewModel.actualizarDireccion(direccionDetectada)
+            mensajeUbicacion = "Dirección completada desde tu ubicación."
+        },
+        onPermisoDenegado = {
+            mensajeUbicacion = "Permiso de ubicación denegado. Puedes ingresar tu dirección manualmente."
+        },
+        onError = { msg ->
+            mensajeUbicacion = msg
+        },
+        onCargando = { ubicacionCargando = it }
+    )
 
     Column(
         modifier = Modifier
@@ -109,7 +119,7 @@ fun RegistroScreen(
             )
 
             Text(
-                text = "Completa tus datos para registrarte.",
+                text = "Completa tus datos y elige cómo participas.",
                 color = RegistroGris,
                 fontSize = 13.sp
             )
@@ -121,16 +131,10 @@ fun RegistroScreen(
                 isError = errores.nombre != null,
                 trailingIcon = {
                     if (errores.nombre != null) {
-                        Icon(
-                            imageVector = Icons.Default.Warning,
-                            contentDescription = "Error en el nombre",
-                            tint = RegistroError
-                        )
+                        Icon(Icons.Default.Warning, "Error en el nombre", tint = RegistroError)
                     }
                 },
-                supportingText = {
-                    errores.nombre?.let { Text(it) }
-                },
+                supportingText = { errores.nombre?.let { Text(it) } },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
                 singleLine = true
@@ -140,22 +144,14 @@ fun RegistroScreen(
                 value = uiState.correo,
                 onValueChange = usuarioViewModel::actualizarCorreo,
                 label = { Text("Correo electrónico") },
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email
-                ),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 isError = errores.correo != null,
                 trailingIcon = {
                     if (errores.correo != null) {
-                        Icon(
-                            imageVector = Icons.Default.Warning,
-                            contentDescription = "Error en el correo",
-                            tint = RegistroError
-                        )
+                        Icon(Icons.Default.Warning, "Error en el correo", tint = RegistroError)
                     }
                 },
-                supportingText = {
-                    errores.correo?.let { Text(it) }
-                },
+                supportingText = { errores.correo?.let { Text(it) } },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
                 singleLine = true
@@ -164,24 +160,16 @@ fun RegistroScreen(
             OutlinedTextField(
                 value = uiState.clave,
                 onValueChange = usuarioViewModel::actualizarClave,
-                label = { Text("Contraseña") },
+                label = { Text("Contraseña (mín. 6, letra y número)") },
                 visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Password
-                ),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 isError = errores.clave != null,
                 trailingIcon = {
                     if (errores.clave != null) {
-                        Icon(
-                            imageVector = Icons.Default.Warning,
-                            contentDescription = "Error en la contraseña",
-                            tint = RegistroError
-                        )
+                        Icon(Icons.Default.Warning, "Error en la contraseña", tint = RegistroError)
                     }
                 },
-                supportingText = {
-                    errores.clave?.let { Text(it) }
-                },
+                supportingText = { errores.clave?.let { Text(it) } },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
                 singleLine = true
@@ -193,21 +181,43 @@ fun RegistroScreen(
                 label = { Text("Dirección") },
                 isError = errores.direccion != null,
                 trailingIcon = {
-                    if (errores.direccion != null) {
-                        Icon(
-                            imageVector = Icons.Default.Warning,
-                            contentDescription = "Error en la dirección",
-                            tint = RegistroError
-                        )
+                    IconButton(
+                        onClick = { obtenerUbicacion() },
+                        enabled = !ubicacionCargando
+                    ) {
+                        if (ubicacionCargando) {
+                            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.LocationOn,
+                                contentDescription = "Usar ubicación actual",
+                                tint = RegistroAzul
+                            )
+                        }
                     }
                 },
                 supportingText = {
                     errores.direccion?.let { Text(it) }
+                        ?: when {
+                            ubicacionCargando -> Text("Buscando ubicación actual…")
+                            mensajeUbicacion != null -> Text(mensajeUbicacion!!)
+                            else -> null
+                        }
                 },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
                 singleLine = true
             )
+
+            AnimatedVisibility(
+                visible = authEstado.errorGeneral != null,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                authEstado.errorGeneral?.let {
+                    Text(text = it, color = RegistroError, fontSize = 13.sp)
+                }
+            }
 
             Spacer(modifier = Modifier.height(4.dp))
 
@@ -219,6 +229,7 @@ fun RegistroScreen(
                         }
                     }
                 },
+                enabled = !authEstado.cargando,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
@@ -228,11 +239,21 @@ fun RegistroScreen(
                     contentColor = Color.White
                 )
             ) {
-                Text(
-                    text = "Crear mi cuenta",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp
-                )
+                if (authEstado.cargando) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        color = Color.White,
+                        strokeWidth = 2.dp
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text("Creando cuenta...")
+                } else {
+                    Text(
+                        text = "Crear mi cuenta",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
+                    )
+                }
             }
 
             Text(

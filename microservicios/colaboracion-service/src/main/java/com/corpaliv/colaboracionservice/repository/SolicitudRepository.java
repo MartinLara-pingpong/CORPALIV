@@ -12,4 +12,6 @@ public interface SolicitudRepository extends JpaRepository<SolicitudColaboracion
 
     List<SolicitudColaboracion> findByPropietarioCorreo(String propietarioCorreo);
 
+    List<SolicitudColaboracion> findByEmpresaAsignadaId(Long empresaAsignadaId);
+
 }

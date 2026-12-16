@@ -26,6 +26,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -321,11 +322,21 @@ fun HomeScreen(
 
                 when {
                     cargandoFrase -> {
-                        Text(
-                            text = "Cargando frase...",
-                            color = HomeTextoSecundario,
-                            fontSize = 14.sp * escalaTexto
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = HomeVerde
+                            )
+                            Text(
+                                text = "Cargando frase...",
+                                color = HomeTextoSecundario,
+                                fontSize = 14.sp * escalaTexto
+                            )
+                        }
                     }
 
                     frase != null -> {

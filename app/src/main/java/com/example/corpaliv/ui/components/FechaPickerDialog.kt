@@ -25,7 +25,7 @@ fun FechaPickerDialog(
         confirmButton = {
             TextButton(onClick = {
                 state.selectedDateMillis?.let { millis ->
-                    val formato = SimpleDateFormat("dd/MM/yyyy", Locale("es", "CL"))
+                    val formato = SimpleDateFormat("dd/MM/yyyy", Locale.forLanguageTag("es-CL"))
                         .apply { timeZone = TimeZone.getTimeZone("UTC") }
                     onFechaSeleccionada(formato.format(Date(millis)))
                 }

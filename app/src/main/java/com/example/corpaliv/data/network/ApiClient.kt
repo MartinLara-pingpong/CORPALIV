@@ -1,4 +1,3 @@
-
 package com.example.corpaliv.data.network
 
 import retrofit2.Retrofit
@@ -15,3 +14,4 @@ object ApiClient {
             .build()
     }
 }
+
